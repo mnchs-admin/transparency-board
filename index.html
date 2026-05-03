@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MNCHS Transparency Board</title>
+    <style>
+        :root {
+            --mnchs-blue: #004080;
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            /* Updated to match your school-building.jpg exactly */
+            background-image: linear-gradient(rgba(248, 249, 250, 0.9), rgba(248, 249, 250, 0.9)), url('school-building.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: white;
+            padding: 15px 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            border-bottom: 4px solid var(--mnchs-blue);
+        }
+
+        .school-logo { height: 80px; margin-right: 20px; }
+
+        .header-text h1 { color: var(--mnchs-blue); margin: 0; font-size: 1.6rem; text-transform: uppercase; }
+
+        main { flex: 1; padding: 40px 20px; max-width: 1400px; margin: 0 auto; width: 90%; }
+
+        .welcome-section { text-align: center; margin-bottom: 40px; background: rgba(255,255,255,0.8); padding: 20px; border-radius: 10px; }
+
+        #current-date { 
+            font-weight: bold; 
+            color: var(--mnchs-blue); 
+            font-size: 1.2rem;
+            display: block;
+            margin-top: 5px;
+        }
+        .dashboard-grid {
+            display: flex;
+            flex-direction: row; 
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .report-card {
+            background-color: white;
+            flex: 1; /* Makes cards equal width */
+            border-radius: 15px;
+            padding: 25px 15px;
+            text-align: center;
+            text-decoration: none;
+            color: #333;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-top: 5px solid var(--mnchs-blue);
+            min-width: 0; /* Prevents overflow */
+        }
+
+        .report-card:hover { transform: translateY(-10px); box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+
+        .report-icon { font-size: 2.5rem; margin-bottom: 15px; }
+
+        .report-title { font-weight: bold; color: var(--mnchs-blue); margin-bottom: 10px; font-size: 1.1rem; }
+
+        .report-meta { font-size: 0.8rem; color: #666; margin-bottom: 20px; line-height: 1.4; }
+
+        .view-btn {
+            background-color: var(--mnchs-blue);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        footer { background: var(--mnchs-blue); color: white; text-align: center; padding: 20px; margin-top: 40px; font-size: 0.8rem; }
+
+        /* Mobile View: Stacks cards vertically */
+        @media (max-width: 900px) {
+            .dashboard-grid { flex-direction: column; }
+            .report-card { width: 100%; margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="logo.png" alt="MNCHS Logo" class="school-logo">
+        <div class="header-text">
+            <h1>Masbate National Comprehensive High School</h1>
+            <!-- <p>Transparency Board</p> -->
+        </div>
+    </header>
+
+    <main>
+        <div class="welcome-section">
+            <h2>Transparency Board</h2>
+            <span id="current-date"></span>
+        </div>
+
+        <div class="dashboard-grid">
+            <a href="https://drive.google.com/file/d/1y1_D6it6FtCtd7a1Q63Ab_IGs04lNuil/view?usp=sharing" class="report-card" target="_blank">
+                <div class="report-icon">📋</div>
+                <div class="report-title">OBLIGATIONS</div>
+                <div class="report-meta">Status of Financial Obligations</div>
+                <div class="view-btn">View Latest Report</div>
+            </a>
+
+            <a href="https://drive.google.com/file/d/1u823RgcwuBaOB0Y6cUxKwy3cA3yYF6WS/view?usp=drive_link" class="report-card" target="_blank">
+                <div class="report-icon">📄</div>
+                <div class="report-title">FAR 4</div>
+                <div class="report-meta">Financial Accountability Report 4</div>
+                <div class="view-btn">View Latest Report</div>
+            </a>
+
+            <a href="https://drive.google.com/file/d/1YU-k0MUPr5pBpL3WgpPx3aQVEr9XDqsM/view?usp=drive_link" class="report-card" target="_blank">
+                <div class="report-icon">📊</div>
+                <div class="report-title">TRIAL BALANCE</div>
+                <div class="report-meta">Monthly Financial Statement</div>
+                <div class="view-btn">View Latest Report</div>
+            </a>
+
+            <a href="https://drive.google.com/file/d/1tTRgRpWuFKqWKF6Bs2V9D8yrmuPUzYmj/view?usp=drive_link" class="report-card" target="_blank">
+                <div class="report-icon">💰</div>
+                <div class="report-title">MOOE</div>
+                <div class="report-meta">Maintenance and Other Operating Expenses</div>
+                <div class="view-btn">View Latest Report</div>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Masbate National Comprehensive High School. Updated Monthly.</p>
+    </footer>
+    <script>
+        // Script to automatically update the Month and Year
+        const date = new Date();
+        const monthNames = ["January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ];
+        
+        // Update the dashboard header
+        document.getElementById('current-date').innerText = monthNames[date.getMonth()] + " " + date.getFullYear();
+        
+         
+    </script>
+</body>
+</html>
